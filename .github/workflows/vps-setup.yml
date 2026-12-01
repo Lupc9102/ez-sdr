@@ -1,0 +1,23 @@
+name: vps-setup
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'recon | full'
+        required: false
+        default: 'recon'
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Relay to VPS
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          OC_KEY: ${{ secrets.OPENCODE_KEY }}
+        run: bash vps/relay.sh "$MODE"
